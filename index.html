@@ -146,8 +146,11 @@ async function loadFixtures() {
 
         data.response.forEach(match => {
             const home = match.teams.home.name;
-            const away = match.teams.away.name;
-            const league = match.league.name;
+const away = match.teams.away.name;
+const league = match.league.name;
+
+const homeId = match.teams.home.id;
+const awayId = match.teams.away.id;
             const kickoff = new Date(match.fixture.date)
                 .toLocaleString();
 
