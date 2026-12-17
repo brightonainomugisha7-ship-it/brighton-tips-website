@@ -154,19 +154,45 @@ const awayId = match.teams.away.id;
             const kickoff = new Date(match.fixture.date)
                 .toLocaleString();
 
-            const card = document.createElement("div");
-            card.className = "match";
-
             card.innerHTML = `
-                <span class="tag">LIVE FIXTURE DATA</span>
-                <h3>${league}</h3>
-                <div class="teams">
-                    ${home}<br>VS<br>${away}
-                </div>
-                <p>${kickoff}</p>
-            `;
+    <span class="tag">LIVE FIXTURE DATA</span>
+    <h3>${league}</h3>
 
-            container.appendChild(card);
+    <div class="teams">
+        ${home}<br>VS<br>${away}
+    </div>
+
+    <p>${kickoff}</p>
+
+    <div class="prediction">
+        <h4>Brighton Tips Prediction</h4>
+        <p class="prediction-result">Generating prediction...</p>
+    </div>
+`;
+
+    fetch(`${API_URL}/api/predict?league_id=${match.league.id}&season=2024&home_team_id=${homeId}&away_team_id=${awayId}`)
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Prediction unavailable");
+        }
+        return response.json();
+    })
+    .then(prediction => {
+        card.querySelector(".prediction-result").innerHTML = `
+            <p>Home Win: ${prediction.home_win_probability}%</p>
+            <p>Draw: ${prediction.draw_probability}%</p>
+            <p>Away Win: ${prediction.away_win_probability}%</p>
+            <p>BTTS Yes: ${prediction.btts_yes_probability}%</p>
+            <p>BTTS No: ${prediction.btts_no_probability}%</p>
+            <p>Over 2.5 Goals: ${prediction.goal_markets.over_2_5}%</p>
+            <p>Under 2.5 Goals: ${prediction.goal_markets.under_2_5}%</p>
+            <p>Expected Score: ${prediction.most_likely_scores[0].score}</p>
+        `;
+    })
+    .catch(() => {
+        card.querySelector(".prediction-result").textContent =
+            "Prediction unavailable for this match.";
+    });        container.appendChild(card);
         });
 
     } catch (error) {
