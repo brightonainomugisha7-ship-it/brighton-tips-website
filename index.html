@@ -137,7 +137,7 @@ async function loadFixtures() {
 
         const data = await response.json();
 
-        container.innerHTML = "";
+        container. innerHTML = "";
 
         if (!data.response || data.response.length === 0) {
             container.innerHTML = "<p>No fixtures available today.</p>";
@@ -153,7 +153,8 @@ const homeId = match.teams.home.id;
 const awayId = match.teams.away.id;
             const kickoff = new Date(match.fixture.date)
                 .toLocaleString();
-
+const card = document.createElement("div");
+card.className = "match";
             card.innerHTML = `
     <span class="tag">LIVE FIXTURE DATA</span>
     <h3>${league}</h3>
