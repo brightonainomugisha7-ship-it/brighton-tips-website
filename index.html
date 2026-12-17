@@ -192,17 +192,25 @@ const awayId = match.teams.away.id;
     .catch(() => {
         card.querySelector(".prediction-result").textContent =
             "Prediction unavailable for this match.";
-    });        container.appendChild(card);
+    });       
+          container.appendChild(card);
         });
 
-    } catch (error) {
-        container.innerHTML =
-            "<p>Unable to load fixtures. Please try again.</p>";
-        console.error(error);
-    }
+    } 
+      .catch(() => {
+        card.querySelector(".prediction-result").textContent =
+            "Prediction unavailable for this match.";
+    });
+
+    container.appendChild(card);
+});
+
+} catch (error) {
+    container.innerHTML =
+        "<p>Unable to load fixtures. Please try again.</p>";
+    console.error(error);
+}
 }
 
 loadFixtures();
 </script>
-</body>
-</html>
