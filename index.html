@@ -113,5 +113,65 @@ nav a{margin:0}
 <p>© 2026 Brighton Tips. All rights reserved.</p>
 <p>Football predictions are estimates, not guaranteed results.</p>
 </footer>
+  
+<script>
+const API_URL = "https://brighton-tips-backend.onrender.com";
+
+async function loadFixtures() {
+    const container = document.querySelector(".matches");
+
+    container.innerHTML = "<p>Loading football fixtures...</p>";
+
+    try {
+        const today = new Date().toISOString().split("T")[0];
+
+        const response = await fetch(
+            `${API_URL}/api/fixtures?date=${today}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load fixtures");
+        }
+
+        const data = await response.json();
+
+        container.innerHTML = "";
+
+        if (!data.response || data.response.length === 0) {
+            container.innerHTML = "<p>No fixtures available today.</p>";
+            return;
+        }
+
+        data.response.forEach(match => {
+            const home = match.teams.home.name;
+            const away = match.teams.away.name;
+            const league = match.league.name;
+            const kickoff = new Date(match.fixture.date)
+                .toLocaleString();
+
+            const card = document.createElement("div");
+            card.className = "match";
+
+            card.innerHTML = `
+                <span class="tag">LIVE FIXTURE DATA</span>
+                <h3>${league}</h3>
+                <div class="teams">
+                    ${home}<br>VS<br>${away}
+                </div>
+                <p>${kickoff}</p>
+            `;
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.innerHTML =
+            "<p>Unable to load fixtures. Please try again.</p>";
+        console.error(error);
+    }
+}
+
+loadFixtures();
+</script>
 </body>
 </html>
