@@ -123,7 +123,9 @@ async function loadFixtures() {
     container.innerHTML = "<p>Loading football fixtures...</p>";
 
     try {
-        const today = new Date().toISOString().split("T")[0];
+        const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Kampala"
+}).format(new Date());
 
         const response = await fetch(
             `${API_URL}/api/fixtures?date=${today}`
